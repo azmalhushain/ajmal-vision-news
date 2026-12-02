@@ -1970,6 +1970,20 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      get_public_points_overrides: {
+        Args: { p_tournament_id: string }
+        Returns: {
+          lost_offset: number
+          no_result_offset: number
+          nrr_override: number
+          pinned_rank: number
+          played_offset: number
+          points_offset: number
+          team_id: string
+          won_offset: number
+        }[]
+      }
+      get_team_follower_count: { Args: { p_team_id: string }; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1981,6 +1995,15 @@ export type Database = {
       has_section_edit: { Args: { _section: string }; Returns: boolean }
       increment_ab_test_counter: {
         Args: { column_name: string; test_id: string }
+        Returns: undefined
+      }
+      record_page_session: {
+        Args: {
+          p_engaged: boolean
+          p_landing_path: string
+          p_page_views: number
+          p_session_id: string
+        }
         Returns: undefined
       }
     }

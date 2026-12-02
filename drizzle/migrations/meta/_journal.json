@@ -36,6 +36,13 @@
       "when": 1793626698622,
       "tag": "0004_phone_profile_on_signup",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796225687068,
+      "tag": "0005_tighten_selected_public_access_rules",
+      "breakpoints": true
     }
   ]
 }

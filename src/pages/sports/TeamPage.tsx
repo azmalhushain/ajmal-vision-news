@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Footer } from "@/components/Footer";
@@ -17,13 +17,6 @@ import { PlayerCard } from "@/components/sports/PlayerCard";
 
 const db: any = supabase;
 
-const getSessionId = () => {
-  if (typeof window === "undefined") return "";
-  let s = localStorage.getItem("anon_session_id");
-  if (!s) { s = crypto.randomUUID(); localStorage.setItem("anon_session_id", s); }
-  return s;
-};
-
 export default function TeamPage() {
   const { slug } = useParams();
   const { toast } = useToast();
@@ -35,31 +28,36 @@ export default function TeamPage() {
   const [followers, setFollowers] = useState(0);
   const [following, setFollowing] = useState(false);
 
-  const sessionId = useMemo(getSessionId, []);
-
   const load = async () => {
     setLoading(true);
     const { data: t } = await db.from("teams").select("*").eq("slug", slug).maybeSingle();
     if (!t) { setTeam(null); setLoading(false); return; }
     setTeam(t);
 
-    const [{ data: p }, { data: m }, { data: all }, { count }] = await Promise.all([
+    const [{ data: p }, { data: m }, { data: all }, { data: followerCount }] = await Promise.all([
       db.from("players").select("*").eq("team_id", t.id).eq("is_active", true).order("jersey_number"),
       db.from("matches").select("*").or(`team_a_id.eq.${t.id},team_b_id.eq.${t.id}`).order("scheduled_at"),
       db.from("teams").select("id,name,short_name,color_primary,logo_url,slug").eq("tournament_id", t.tournament_id),
-      db.from("team_followers").select("id", { count: "exact", head: true }).eq("team_id", t.id),
+      db.rpc("get_team_follower_count", { p_team_id: t.id }),
     ]);
     setPlayers(p || []);
     setMatches(m || []);
     setTeamMap(Object.fromEntries((all || []).map((x: any) => [x.id, x])));
-    setFollowers(count || 0);
+    setFollowers(Number(followerCount ?? 0));
 
     // Am I following?
     const { data: { user } } = await supabase.auth.getUser();
-    let q = db.from("team_followers").select("id").eq("team_id", t.id);
-    q = user ? q.eq("user_id", user.id) : q.eq("session_id", sessionId);
-    const { data: mine } = await q.maybeSingle();
-    setFollowing(!!mine);
+    if (user) {
+      const { data: mine } = await db
+        .from("team_followers")
+        .select("id")
+        .eq("team_id", t.id)
+        .eq("user_id", user.id)
+        .maybeSingle();
+      setFollowing(!!mine);
+    } else {
+      setFollowing(false);
+    }
 
     setLoading(false);
   };

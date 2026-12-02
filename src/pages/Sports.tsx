@@ -154,7 +154,7 @@ const Sports = () => {
           db.from("teams").select("*").eq("tournament_id", tid).eq("is_active", true).order("display_order"),
           db.from("matches").select("*").eq("tournament_id", tid).order("scheduled_at", { ascending: true }),
           db.from("sports_news").select("*").eq("tournament_id", tid).eq("status", "published").order("published_at", { ascending: false }).limit(8),
-          db.from("points_overrides").select("*").eq("tournament_id", tid),
+          db.rpc("get_public_points_overrides", { p_tournament_id: tid }),
         ]);
         const firstErr = results.find((r: any) => r.error)?.error;
         if (firstErr) throw firstErr;

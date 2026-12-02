@@ -40,19 +40,17 @@ export const useSessionEngagement = () => {
     const timer = setTimeout(markEngaged, 10_000);
     window.addEventListener("scroll", scrollHandler, { passive: true });
 
-    void supabase.from("page_sessions").insert({
-      session_id: sessionId,
-      landing_path: landingPath,
-      page_views: 1,
-      engaged: false,
-    });
-
-    const flush = () => {
-      void supabase
-        .from("page_sessions")
-        .update({ page_views: views.current, engaged: engaged.current, updated_at: new Date().toISOString() })
-        .eq("session_id", sessionId);
+    const saveSession = () => {
+      void supabase.rpc("record_page_session", {
+        p_session_id: sessionId,
+        p_landing_path: landingPath,
+        p_page_views: views.current,
+        p_engaged: engaged.current,
+      }).then(() => undefined);
     };
+    saveSession();
+
+    const flush = saveSession;
     window.addEventListener("beforeunload", flush);
     const interval = setInterval(flush, 30_000);
 
