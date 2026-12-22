@@ -31,6 +31,13 @@ const translations: Translations = {
   gallery: { en: "Gallery", es: "Galería", fr: "Galerie", de: "Galerie", pt: "Galeria", zh: "图库", ar: "معرض", ru: "Галерея" },
   contact: { en: "Contact", es: "Contacto", fr: "Contact", de: "Kontakt", pt: "Contato", zh: "联系", ar: "اتصل", ru: "Контакты" },
   login: { en: "Login", es: "Iniciar sesión", fr: "Connexion", de: "Anmelden", pt: "Entrar", zh: "登录", ar: "تسجيل الدخول", ru: "Войти" },
+  installApp: { en: "Install App" },
+  installAppTitle: { en: "Add Ajmal Vision to your device" },
+  installAppDescription: { en: "Install this website as an app for quick access from your home screen." },
+  installAndroidDescription: { en: "On Android, open Chrome’s menu (⋮) and choose “Install app” or “Add to Home screen”." },
+  installIosDescription: { en: "On iPhone or iPad, open this page in Safari, tap Share, then choose “Add to Home Screen”." },
+  installDesktopDescription: { en: "In Chrome or Edge, select the install icon in the address bar, or choose “Install this site as an app” from the browser menu." },
+  close: { en: "Close" },
 
   // Common
   readMore: { en: "Read More", es: "Leer más", fr: "Lire plus", de: "Mehr lesen", pt: "Ler mais", zh: "阅读更多", ar: "اقرأ المزيد", ru: "Читать далее" },

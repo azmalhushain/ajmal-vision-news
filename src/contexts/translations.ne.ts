@@ -2,6 +2,13 @@
 export const NE: Record<string, string> = {
   home: "गृहपृष्ठ", about: "हाम्रो बारेमा", vision: "दृष्टिकोण", news: "समाचार", podcasts: "पोडकास्ट",
   gallery: "ग्यालरी", contact: "सम्पर्क", login: "लगइन",
+  installApp: "एप इन्स्टल गर्नुहोस्",
+  installAppTitle: "Ajmal Vision आफ्नो उपकरणमा थप्नुहोस्",
+  installAppDescription: "द्रुत पहुँचका लागि यस वेबसाइटलाई आफ्नो होम स्क्रिनमा एपको रूपमा थप्नुहोस्।",
+  installAndroidDescription: "Android मा, Chrome को मेनु (⋮) खोल्नुहोस् र “Install app” वा “Add to Home screen” छान्नुहोस्।",
+  installIosDescription: "iPhone वा iPad मा यो पृष्ठ Safari मा खोल्नुहोस्, Share थिच्नुहोस् र “Add to Home Screen” छान्नुहोस्।",
+  installDesktopDescription: "Chrome वा Edge मा ठेगाना पट्टीको install icon छान्नुहोस्, वा browser menu बाट “Install this site as an app” छान्नुहोस्।",
+  close: "बन्द गर्नुहोस्",
   readMore: "थप पढ्नुहोस्", watchVideo: "भिडियो हेर्नुहोस्", learnMore: "थप जान्नुहोस्", play: "बजाउनुहोस्",
   pause: "रोक्नुहोस्", pinned: "पिन गरिएको", share: "सेयर", loading: "लोड हुँदैछ...",
   togetherFor: "सँगै मिलेर", aProsperous: "समृद्ध", bhokrahaNarsingh: "भोक्राहा नरसिंह",

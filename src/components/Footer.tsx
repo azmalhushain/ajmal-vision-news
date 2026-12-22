@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { InstallAppButton } from "@/components/PWAInstall";
 
 interface FooterContent {
   site_name: string;
@@ -185,6 +186,9 @@ export const Footer = () => {
                 >
                   Terms & Conditions
                 </Link>
+              </li>
+              <li>
+                <InstallAppButton variant="outline" size="sm" />
               </li>
             </ul>
           </div>

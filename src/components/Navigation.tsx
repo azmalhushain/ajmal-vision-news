@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { InstallAppButton } from "@/components/PWAInstall";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useSiteFeature } from "@/hooks/useSiteFeature";
 
@@ -137,6 +138,8 @@ export const Navigation = () => {
                 </li>
               ))}
             </ul>
+
+            <InstallAppButton variant="outline" size="sm" className="border-accent/40" />
 
             {/* Search Button */}
             <Button
@@ -320,6 +323,14 @@ export const Navigation = () => {
                 </Link>
               </li>
             ))}
+            <li>
+              <InstallAppButton
+                variant="outline"
+                size="sm"
+                className="w-full justify-start uppercase tracking-wider"
+                onClick={() => setIsOpen(false)}
+              />
+            </li>
             {user ? (
               <>
                 <li>

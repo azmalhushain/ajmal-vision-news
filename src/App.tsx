@@ -58,6 +58,7 @@ import TeamPage from "./pages/sports/TeamPage";
 import { LiveScoreTicker } from "./components/sports/LiveScoreTicker";
 import { useSiteFeature } from "@/hooks/useSiteFeature";
 import { useSessionEngagement } from "@/hooks/useSessionEngagement";
+import { PWAInstallProvider } from "@/components/PWAInstall";
 
 const queryClient = new QueryClient();
 
@@ -148,12 +149,14 @@ const App = () => (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <LanguageProvider>
-          <Toaster />
-          <NotificationPrompt />
-          <Sonner />
-          <BrowserRouter>
-            <AppContent />
-          </BrowserRouter>
+          <PWAInstallProvider>
+            <Toaster />
+            <NotificationPrompt />
+            <Sonner />
+            <BrowserRouter>
+              <AppContent />
+            </BrowserRouter>
+          </PWAInstallProvider>
         </LanguageProvider>
       </TooltipProvider>
     </QueryClientProvider>
