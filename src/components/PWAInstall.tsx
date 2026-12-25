@@ -132,14 +132,29 @@ export const InstallAppButton = ({
       type="button"
       variant={variant}
       size={size}
-      className={cn("font-semibold", className)}
+      aria-label={t("installApp")}
+      className={cn(
+        "group h-auto min-h-11 justify-start gap-3 rounded-2xl border-primary/25 bg-gradient-to-r from-card via-card to-primary/5 px-2.5 py-1.5 text-foreground shadow-sm shadow-primary/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/5 hover:text-foreground hover:shadow-md hover:shadow-primary/15 active:translate-y-0",
+        className,
+      )}
       onClick={() => {
         void context.installApp();
         onClick?.();
       }}
     >
-      <Download aria-hidden="true" />
-      {t("installApp")}
+      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/75 text-primary-foreground shadow-sm shadow-primary/20">
+        <Download
+          className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
+        <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full border-2 border-card bg-accent" />
+      </span>
+      <span className="flex min-w-0 flex-col items-start gap-0.5 leading-none">
+        <span className="text-xs font-bold tracking-wide">{t("installApp")}</span>
+        <span className="text-[10px] font-medium text-muted-foreground">
+          {t("installAppCaption")}
+        </span>
+      </span>
     </Button>
   );
 };

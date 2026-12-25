@@ -32,6 +32,7 @@ const translations: Translations = {
   contact: { en: "Contact", es: "Contacto", fr: "Contact", de: "Kontakt", pt: "Contato", zh: "联系", ar: "اتصل", ru: "Контакты" },
   login: { en: "Login", es: "Iniciar sesión", fr: "Connexion", de: "Anmelden", pt: "Entrar", zh: "登录", ar: "تسجيل الدخول", ru: "Войти" },
   installApp: { en: "Install App" },
+  installAppCaption: { en: "Add to home screen" },
   installAppTitle: { en: "Add Ajmal Vision to your device" },
   installAppDescription: { en: "Install this website as an app for quick access from your home screen." },
   installAndroidDescription: { en: "On Android, open Chrome’s menu (⋮) and choose “Install app” or “Add to Home screen”." },

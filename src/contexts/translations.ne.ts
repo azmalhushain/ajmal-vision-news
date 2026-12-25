@@ -3,6 +3,7 @@ export const NE: Record<string, string> = {
   home: "गृहपृष्ठ", about: "हाम्रो बारेमा", vision: "दृष्टिकोण", news: "समाचार", podcasts: "पोडकास्ट",
   gallery: "ग्यालरी", contact: "सम्पर्क", login: "लगइन",
   installApp: "एप इन्स्टल गर्नुहोस्",
+  installAppCaption: "होम स्क्रिनमा थप्नुहोस्",
   installAppTitle: "Ajmal Vision आफ्नो उपकरणमा थप्नुहोस्",
   installAppDescription: "द्रुत पहुँचका लागि यस वेबसाइटलाई आफ्नो होम स्क्रिनमा एपको रूपमा थप्नुहोस्।",
   installAndroidDescription: "Android मा, Chrome को मेनु (⋮) खोल्नुहोस् र “Install app” वा “Add to Home screen” छान्नुहोस्।",
