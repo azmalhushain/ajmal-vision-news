@@ -95,6 +95,7 @@ export const Navigation = () => {
     { name: t("podcasts"), path: "/podcasts" },
     ...(sportsEnabled ? [{ name: "Sports", path: "/sports" }] : []),
     { name: t("gallery"), path: "/gallery" },
+    { name: t("faq"), path: "/faq" },
     { name: t("contact"), path: "/contact" },
   ];
 

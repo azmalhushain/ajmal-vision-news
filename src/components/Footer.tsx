@@ -150,6 +150,14 @@ export const Footer = () => {
                   News
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/faq"
+                  className="text-muted-foreground hover:text-accent transition-colors text-xs sm:text-sm"
+                >
+                  FAQ
+                </Link>
+              </li>
             </ul>
           </div>
 

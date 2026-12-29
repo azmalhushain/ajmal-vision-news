@@ -17,6 +17,8 @@ import News from "./pages/News";
 import Podcasts from "./pages/Podcasts";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
+import FAQ from "./pages/FAQ";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
@@ -78,6 +80,8 @@ const AnimatedRoutes = () => {
         <Route path="/podcasts" element={<><Navigation /><Podcasts /></>} />
         <Route path="/gallery" element={<><Navigation /><Gallery /></>} />
         <Route path="/contact" element={<><Navigation /><Contact /></>} />
+        <Route path="/faq" element={<><Navigation /><FAQ /></>} />
+        <Route path="/faq" element={<><Navigation /><FAQ /></>} />
         {sportsEnabled && <Route path="/sports" element={<><Navigation /><Sports /></>} />}
         {sportsEnabled && <Route path="/sports/match/:id" element={<><Navigation /><MatchCenter /></>} />}
         {sportsEnabled && <Route path="/sports/team/:slug" element={<><Navigation /><TeamPage /></>} />}
