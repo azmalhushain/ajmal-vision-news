@@ -24,7 +24,7 @@ const FAQ = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("contact_content")
-        .select("office_address, office_hours")
+        .select("office_address")
         .limit(1)
         .maybeSingle();
       if (error) throw error;
@@ -32,15 +32,14 @@ const FAQ = () => {
     },
   });
 
-  const hours = contactInfo?.office_hours?.trim();
   const questions = useMemo(() => [
-    { id: "hours", category: "general" as const, question: t("faqHoursQuestion"), answer: hours ? `${t("faqHoursAnswer")} ${hours}` : t("faqHoursUnavailable") },
+    { id: "hours", category: "general" as const, question: t("faqHoursQuestion"), answer: t("faqHoursAnswer") },
     { id: "address", category: "general" as const, question: t("faqAddressQuestion"), answer: t("faqAddressAnswer") },
     { id: "services", category: "services" as const, question: t("faqServicesQuestion"), answer: t("faqServicesAnswer") },
     { id: "documents", category: "services" as const, question: t("faqDocumentsQuestion"), answer: t("faqDocumentsAnswer") },
     { id: "updates", category: "updates" as const, question: t("faqUpdatesQuestion"), answer: t("faqUpdatesAnswer") },
     { id: "feedback", category: "updates" as const, question: t("faqFeedbackQuestion"), answer: t("faqFeedbackAnswer") },
-  ], [hours, t]);
+  ], [t]);
 
   const categories = [
     { id: "all" as const, label: t("faqCategoryAll") },
@@ -148,7 +147,7 @@ const FAQ = () => {
                 </div>
                 <h2 className="text-xl font-bold text-foreground">{t("officeHours")}</h2>
                 <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-foreground">
-                  {hours || t("faqHoursUnavailable")}
+                  {t("faqOfficeSchedule")}
                 </p>
                 {contactInfo?.office_address?.trim() && (
                   <div className="mt-5 flex items-start gap-3 border-t border-border/70 pt-5 text-sm leading-6 text-muted-foreground">
