@@ -118,7 +118,7 @@ export const Navigation = () => {
           <div className="hidden lg:flex items-center gap-4">
             <ul className="flex items-center gap-6">
               {navLinks.map((link) => (
-                <li key={link.path}>
+                <li key={link.path} className={link.path === "/faq" ? "hidden 2xl:block" : undefined}>
                   <Link
                     to={link.path}
                     className={cn(
